@@ -47,7 +47,7 @@ export const missions = {
 };
 
 // Map 2 road centerlines use the native artwork dimensions. The START artwork
-// covers the school entrance, so the preview spawns on the visible road beside it.
+// covers the school entrance. The confirmed spawn is on the visible road beside it.
 const west = 'Xingami Road';
 const center = 'Xing’an Road';
 const minzu = 'Minzu Road';

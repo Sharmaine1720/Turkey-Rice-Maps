@@ -2,7 +2,7 @@
 
 **Speak it! Guide it! Find the Turkey Rice!**
 
-The home page offers **Mission 1: The First Bite** and **Mission 2: The Street Explorer**. Mission 2 uses the visible road immediately east of the START artwork as its provisional spawn point while the gate location is confirmed. The microphone compatibility test remains available on the home page. The game stores no audio. The browser’s recognition service may process speech remotely.
+The home page offers **Mission 1: The First Bite** and **Mission 2: The Street Explorer**. Mission 2 uses the visible road immediately east of the START artwork as its confirmed spawn point. The microphone compatibility test remains available on the home page. The game stores no audio. The browser’s recognition service may process speech remotely.
 
 ## Publish the test on GitHub Pages
 
@@ -38,7 +38,7 @@ All source images are valid JPEGs. File sizes below are bytes. The full maps are
 | 3 | Heping Turkey Rice, No. 107 Heping Road. School and START graphic southwest of the Xingmei Road junction. | Xingmei and Heping roads bound the internal cross streets. Use 和平嘉義火雞肉飯 as the confirmed mission name. The supplied illustration prints 興安嘉義火雞肉飯. The gate is not drawn separately. |
 | 4 | Chiayi Ren Turkey Rice (嘉義人火雞肉飯), No. 157 Chuiyang Road. Main gate marked at the south edge between Xingmei and Minzu roads. | Right-angle streets and multiple crossings lead toward Chuiyang Road at the north edge. Confirm the gate-to-road connection before tracing it. |
 
-The precise gate-to-road points on Maps 2–4 need confirmation before those graphs are finalized.
+The precise gate-to-road points on Maps 3 and 4 need confirmation before those graphs are finalized.
 
 ## Local verification
 
