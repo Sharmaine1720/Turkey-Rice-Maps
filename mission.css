@@ -111,3 +111,9 @@ nav, .result > div { display: flex; gap: .35rem; justify-content: center; }
 @media (prefers-reduced-motion: reduce) {
   .sprite img, .result img { animation: none !important; }
 }
+/* Keep the character visible if the browser has to use its supplied JPG. */
+.sprite img[data-original] {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: .35rem;
+}

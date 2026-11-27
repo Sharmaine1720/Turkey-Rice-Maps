@@ -1,9 +1,10 @@
-import { createSpeechSession, parseMovement } from './speech.js';
-import { createNavigation, sampleEdge } from './navigation.js';
-import { missions } from './maps.js';
+import { createSpeechSession, parseMovement } from './speech.js?v=mission-assets-2';
+import { createNavigation, sampleEdge } from './navigation.js?v=mission-assets-2';
+import { missions } from './maps.js?v=mission-assets-2';
 
 const query = new URLSearchParams(location.search);
-const missionNumber = query.get('level') === '2' ? 2 : 1;
+const pageMission = Number(document.querySelector('.game').dataset.mission) || 1;
+const missionNumber = pageMission === 1 && query.get('level') === '2' ? 2 : pageMission;
 const mission = missions[missionNumber];
 const { mapSize, nodes, initialHeading } = mission;
 const { chooseEdge, drawGraph, scoreMission, start, destination } = createNavigation(mission);
@@ -15,9 +16,16 @@ byId('restaurant').textContent = mission.restaurant;
 byId('restaurant-zh').textContent = mission.chinese;
 byId('result-restaurant').textContent = 'You found ' + mission.restaurant + '!';
 const character = './assets/characters/pikmin' + missionNumber + '.webp';
+const originalCharacter = './pikmin' + missionNumber + '.jpg';
 for (const image of document.querySelectorAll('.mission-character')) {
+  function useOriginal() {
+    image.dataset.original = 'true';
+    if (image.getAttribute('src') !== originalCharacter) image.src = originalCharacter;
+  }
+  image.addEventListener('error', useOriginal, { once: true });
   image.width = mission.spriteWidth;
-  image.src = character;
+  if (image.getAttribute('src') !== character) image.src = character;
+  else if (image.complete && image.naturalWidth === 0) useOriginal();
 }
 byId('mission-icon').href = character;
 

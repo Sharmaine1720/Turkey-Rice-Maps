@@ -6,7 +6,7 @@ The home page offers **Mission 1: The First Bite** and **Mission 2: The Street E
 
 ## Publish the test on GitHub Pages
 
-1. Open the existing `Sharmaine1720/Turkey-Rice-Maps` repository on GitHub. The deployable files are `index.html`, `styles.css`, `microphone.js`, `speech.js`, `mission.html`, `mission.css`, `mission.js`, `navigation.js`, `maps.js`, `assets/`, and the original JPGs. Keep their paths relative to the repository root.
+1. Open the existing `Sharmaine1720/Turkey-Rice-Maps` repository on GitHub. The deployable files are `index.html`, `styles.css`, `microphone.js`, `speech.js`, `mission.html`, `mission-2.html`, `mission.css`, `mission.js`, `navigation.js`, `maps.js`, `assets/`, and the original JPGs. Keep their paths relative to the repository root.
 2. Commit the files to `main`. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. If Pages is already configured for `main` and the root, committing the files triggers a rebuild.
 3. Once GitHub shows that deployment succeeded, open the HTTPS URL displayed in **Settings → Pages** directly in Safari on a school iPad.
 4. Tap **Tap to Speak**, allow the microphone if prompted, wait for **Listening...**, and say **Go straight!** Check the transcript and the **Microphone Ready! Let’s Play!** message.
