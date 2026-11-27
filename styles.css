@@ -1,0 +1,68 @@
+:root {
+  font-family: ui-rounded, system-ui, sans-serif;
+  color: #173d30;
+  background: #e4f2d8;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 80% 10%, #fff0c3, transparent 65%);
+  padding: max(12px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+}
+main { max-width: 44rem; margin-inline: auto; }
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(.75rem, 3vw, 1.35rem);
+  color: #fff9df;
+  background: #164d3e;
+  border-radius: 1.4rem;
+}
+h1 { font-size: clamp(1.6rem, 5vw, 2.7rem); line-height: 1.04; margin: 0; }
+header p { color: #ffe5a0; font-weight: 650; margin: .6rem 0 0; }
+header img { object-fit: contain; width: clamp(45px, 12vw, 96px); height: auto; }
+.card {
+  margin-block: .75rem;
+  padding: clamp(.8rem, 3vw, 1.25rem);
+  text-align: center;
+  background: #fffdf4;
+  border: 1px solid #d5dec1;
+  border-radius: 1.4rem;
+  box-shadow: 0 5px 16px #164d3e15;
+}
+.card h2, .card p { margin: 0 0 .45rem; }
+.card h2 { font-size: clamp(1.15rem, 3vw, 1.6rem); }
+.card .phrase { font-size: clamp(1.5rem, 4vw, 2.1rem); font-weight: 800; margin-bottom: .75rem; }
+button {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  min-width: 12rem;
+  border: 0;
+  border-radius: 1rem;
+  padding: .65rem 1.15rem;
+  background: #1559a8;
+  color: white;
+  font: inherit;
+  font-weight: 750;
+  touch-action: manipulation;
+  user-select: none;
+  cursor: pointer;
+}
+button svg { width: 1.4rem; height: 1.4rem; }
+button:focus-visible { outline: 3px solid #18372f; outline-offset: 4px; }
+button:disabled { cursor: default; }
+button[data-state="listening"] { background: #197141; animation: listen 1.5s ease-in-out infinite; }
+button[data-state="recognizing"], button[data-state="starting"], button[data-state="unsupported"] { background: #495f6e; }
+.feedback { margin-top: .75rem; min-height: 3rem; overflow-wrap: anywhere; }
+#status { font-weight: 700; }
+footer { font-size: .85rem; text-align: center; }
+@keyframes listen { 50% { box-shadow: 0 0 0 5px #19714132; } }
+@media (prefers-reduced-motion: reduce) { button { animation: none !important; } }
