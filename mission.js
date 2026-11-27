@@ -1,9 +1,26 @@
 import { createSpeechSession, parseMovement } from './speech.js';
-import {
-  chooseEdge, destination, drawGraph, initialHeading, mapSize, nodes, sampleEdge, scoreMission, start,
-} from './navigation.js';
+import { createNavigation, sampleEdge } from './navigation.js';
+import { missions } from './maps.js';
 
+const query = new URLSearchParams(location.search);
+const missionNumber = query.get('level') === '2' ? 2 : 1;
+const mission = missions[missionNumber];
+const { mapSize, nodes, initialHeading } = mission;
+const { chooseEdge, drawGraph, scoreMission, start, destination } = createNavigation(mission);
 const byId = (id) => document.getElementById(id);
+
+document.title = mission.title + ' | Pikmin’s Turkey Rice Adventure!';
+byId('mission-title').textContent = mission.title;
+byId('restaurant').textContent = mission.restaurant;
+byId('restaurant-zh').textContent = mission.chinese;
+byId('result-restaurant').textContent = 'You found ' + mission.restaurant + '!';
+const character = './assets/characters/pikmin' + missionNumber + '.webp';
+for (const image of document.querySelectorAll('.mission-character')) {
+  image.width = mission.spriteWidth;
+  image.src = character;
+}
+byId('mission-icon').href = character;
+
 const stage = byId('stage');
 const map = byId('map');
 const sprite = byId('sprite');
@@ -148,7 +165,7 @@ function loadMap() {
   retry.hidden = true;
   mapStatus.textContent = 'Loading the map…';
   const image = new Image();
-  image.alt = 'Map 1. Xingmei 6th Road, the Sing An Elementary School main gate, and Xing An Turkey Rice.';
+  image.alt = 'Map ' + missionNumber + '. Sing An Elementary School and ' + mission.restaurant + '.';
   image.width = mapSize.width;
   image.height = mapSize.height;
   const timeout = setTimeout(() => finish(false), 7000);
@@ -172,7 +189,8 @@ function loadMap() {
 
   image.onload = () => finish(true);
   image.onerror = () => finish(false);
-  image.src = attempt === 1 ? './map1.jpg' : './map1.jpg?retry=' + attempt;
+  const source = './map' + missionNumber + '.jpg';
+  image.src = attempt === 1 ? source : source + '?retry=' + attempt;
 }
 
 retry.addEventListener('click', loadMap);
@@ -198,7 +216,7 @@ if ('ResizeObserver' in window) new ResizeObserver(resizeMap).observe(stage);
 else window.addEventListener('resize', resizeMap);
 
 const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-if (localPreview && new URLSearchParams(location.search).get('debug') === '1') {
+if (localPreview && query.get('debug') === '1') {
   byId('debug').hidden = false;
   drawGraph(byId('debug'));
 }

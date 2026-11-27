@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {
-  chooseEdge, destination, initialHeading, minimumCommands, nodes, sampleEdge, scoreMission, shortestDistance, start,
-} from '../navigation.js';
+import { createNavigation, sampleEdge } from '../navigation.js';
+import { missions } from '../maps.js';
 import { parseMovement } from '../speech.js';
+
+const { initialHeading, nodes } = missions[1];
+const { chooseEdge, destination, minimumCommands, scoreMission, shortestDistance, start } = createNavigation(missions[1]);
 
 function traverse(commands) {
   let node = start;
@@ -59,4 +61,50 @@ test('wrong turns remain valid, relative turns change, and backtracking recovers
 test('diagonal branch, second crossing, and illustrated road ends are explorable', () => {
   assert.equal(traverse(['straight', 'right', 'straight', 'cross', 'straight']).node, 'southEast');
   assert.equal(traverse(['straight', 'right', 'straight', 'straight', 'around', 'cross', 'right']).node, 'eastEnd');
+});
+
+test('Mission 2 reaches Datong through a marked crossing and scores 100 on the shortest route', () => {
+  const mission = missions[2];
+  const game = createNavigation(mission);
+  const instructions = ['straight', 'cross', 'left', 'straight', 'straight', 'right', 'straight', 'straight'];
+  let node = game.start;
+  let facing = mission.initialHeading;
+  let previous = null;
+  let length = 0;
+  for (const command of instructions) {
+    const edge = game.chooseEdge(node, facing, command, previous);
+    assert.ok(edge, command + ' from ' + node);
+    if (command === 'cross') assert.equal(edge.crossing, true);
+    previous = node;
+    node = edge.to;
+    facing = edge.arrival;
+    length += edge.length;
+  }
+  assert.equal(node, game.destination);
+  assert.ok(Math.abs(length - game.shortestDistance) < 1e-8);
+  assert.equal(game.scoreMission(instructions.length, length, true), 100);
+});
+
+test('every Mission 2 road segment can be reached by voice in both directions before finishing', () => {
+  const mission = missions[2];
+  const game = createNavigation(mission);
+  const queue = [{ node: game.start, facing: mission.initialHeading, previous: null }];
+  const visited = new Set();
+  const reached = new Set();
+  while (queue.length) {
+    const { node, facing, previous } = queue.shift();
+    const key = node + '|' + previous;
+    if (visited.has(key) || node === game.destination) continue;
+    visited.add(key);
+    for (const command of ['straight', 'left', 'right', 'around', 'cross']) {
+      const edge = game.chooseEdge(node, facing, command, previous);
+      if (!edge) continue;
+      reached.add(node + '|' + edge.to);
+      queue.push({ node: edge.to, facing: edge.arrival, previous: node });
+    }
+  }
+  for (const [a, b] of mission.connections) {
+    assert.ok(reached.has(a + '|' + b), a + ' → ' + b);
+    if (b !== game.destination) assert.ok(reached.has(b + '|' + a), b + ' → ' + a);
+  }
 });
