@@ -147,3 +147,39 @@ test('unrecognized sound and silent sessions report different failures', (contex
   context.mock.timers.tick(300);
   assert.deepEqual(errors, ['no-match', 'no-match', 'no-speech']);
 });
+
+test('audio start shows Listening even if the browser skips the start event', () => {
+  const states = [];
+  let recognition;
+  class AudioOnly {
+    constructor() { recognition = this; }
+    start() { this.onaudiostart(); }
+    abort() {}
+  }
+  const speech = createSpeechSession({
+    Recognition: AudioOnly, onState: state => states.push(state), onError: assert.fail,
+  });
+  speech.start();
+  recognition.onstart();
+  assert.deepEqual(states, ['starting', 'listening']);
+  speech.cancel();
+});
+
+test('a browser that ends before starting gets a distinct retry error', (context) => {
+  context.mock.timers.enable({ apis: ['setTimeout'] });
+  const states = [];
+  const errors = [];
+  class EndsEarly {
+    start() { this.onend(); }
+    abort() {}
+  }
+  const speech = createSpeechSession({
+    Recognition: EndsEarly, onState: state => states.push(state), onError: error => errors.push(error),
+  });
+  speech.start();
+  context.mock.timers.tick(300);
+  assert.deepEqual(states, ['starting']);
+  assert.deepEqual(errors, ['ended-before-listening']);
+  assert.equal(speech.start(), true);
+  speech.cancel();
+});

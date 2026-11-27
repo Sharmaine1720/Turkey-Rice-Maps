@@ -1,4 +1,4 @@
-import { createSpeechSession, parseMovement, speechErrorMessage } from './speech.js?v=speech-retry-1';
+import { createSpeechSession, parseMovement, speechErrorMessage } from './speech.js?v=speech-start-2';
 import { createNavigation, sampleEdge } from './navigation.js?v=classroom-1';
 import { missions } from './maps.js?v=mission-4';
 

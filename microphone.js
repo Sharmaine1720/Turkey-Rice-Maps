@@ -1,4 +1,4 @@
-import { createSpeechSession, isGoStraight, speechErrorMessage } from './speech.js?v=speech-retry-1';
+import { createSpeechSession, isGoStraight, speechErrorMessage } from './speech.js?v=speech-start-2';
 import { missionPage, setMicrophoneReady } from './readiness.js?v=mission-4';
 
 const mission = new URLSearchParams(location.search).get('mission');

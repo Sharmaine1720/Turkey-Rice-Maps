@@ -13,7 +13,7 @@ export function createSpeechSession({
     clearTimeout(session.timer);
     clearTimeout(session.endTimer);
     const recognition = session.recognition;
-    recognition.onstart = recognition.onsoundstart = recognition.onspeechend =
+    recognition.onstart = recognition.onaudiostart = recognition.onsoundstart = recognition.onspeechend =
       recognition.onresult = recognition.onnomatch = recognition.onerror = recognition.onend = null;
     if (!session.ended) {
       try { recognition.abort(); } catch { /* Already stopped. */ }
@@ -38,10 +38,16 @@ export function createSpeechSession({
       }
       const session = { recognition };
       active = session;
-      recognition.onstart = () => {
-        if (active === session) onState('listening');
+      function listening() {
+        if (active !== session || session.listening || session.ended) return;
+        session.listening = true;
+        onState('listening');
+      }
+      recognition.onstart = recognition.onaudiostart = listening;
+      recognition.onsoundstart = () => {
+        listening();
+        session.heardSound = true;
       };
-      recognition.onsoundstart = () => { session.heardSound = true; };
       recognition.onspeechend = () => {
         session.heardSound = true;
         if (active === session) onState('recognizing');
@@ -60,7 +66,10 @@ export function createSpeechSession({
         session.ended = true;
         // Give the browser a short window to deliver a queued final result.
         session.endTimer = setTimeout(() => {
-          finish(session, onError, session.heardSound ? 'no-match' : 'no-speech');
+          const error = !session.listening && !session.heardSound
+            ? 'ended-before-listening'
+            : session.heardSound ? 'no-match' : 'no-speech';
+          finish(session, onError, error);
         }, 300);
       };
       session.timer = setTimeout(() => {
@@ -87,6 +96,7 @@ const speechErrors = {
   'audio-capture': 'Safari could not access the microphone. Check microphone access or try without a headset.',
   network: 'Safari could not reach the speech recognition service. Check your Wi-Fi.',
   timeout: 'Safari did not return any words. Tap the microphone and speak when you see Listening.',
+  'ended-before-listening': 'Safari ended the session before the microphone reported it was listening. Check this site’s Microphone setting in Safari and reload.',
   'no-speech': 'Safari did not detect speech. Speak close to your iPad after the microphone turns green.',
   'no-match': 'Safari detected sound but could not recognize the words. Try again close to your iPad.',
   'language-not-supported': 'English speech recognition is unavailable. Ask your teacher to check the iPad settings.',
