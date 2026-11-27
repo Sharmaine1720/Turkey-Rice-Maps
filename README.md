@@ -2,17 +2,17 @@
 
 **Speak it! Guide it! Find the Turkey Rice!**
 
-The home page offers **Mission 1: The First Bite** and **Mission 2: The Street Explorer**. Mission 2 uses the visible road immediately east of the START artwork as its confirmed spawn point. The microphone compatibility test remains available on the home page. The game stores no audio. The browser’s recognition service may process speech remotely.
+The home page offers **Mission 1: The First Bite**, **Mission 2: The Street Explorer**, and **Mission 3: The Lost Pikmin**. Mission 2 uses the visible road immediately east of the START artwork as its confirmed spawn point. The microphone compatibility test remains available on the home page. The game stores no audio. The browser’s recognition service may process speech remotely.
 
 ## Publish the test on GitHub Pages
 
-1. Open the existing `Sharmaine1720/Turkey-Rice-Maps` repository on GitHub. The deployable files are `index.html`, `styles.css`, `microphone.js`, `speech.js`, `mission.html`, `mission-2.html`, `mission.css`, `mission.js`, `navigation.js`, `maps.js`, `assets/`, and the original JPGs. Keep their paths relative to the repository root.
+1. Open the existing `Sharmaine1720/Turkey-Rice-Maps` repository on GitHub. The deployable files are `index.html`, `styles.css`, `microphone.js`, `speech.js`, `mission.html`, `mission-2.html`, `mission-3.html`, `mission.css`, `mission.js`, `navigation.js`, `maps.js`, `assets/`, and the original JPGs. Keep their paths relative to the repository root.
 2. Commit the files to `main`. In **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. If Pages is already configured for `main` and the root, committing the files triggers a rebuild.
 3. Once GitHub shows that deployment succeeded, open the HTTPS URL displayed in **Settings → Pages** directly in Safari on a school iPad.
 4. Tap **Tap to Speak**, allow the microphone if prompted, wait for **Listening...**, and say **Go straight!** Check the transcript and the **Microphone Ready! Let’s Play!** message.
 5. Try once without speaking and check that **Try Again** is available. Try one unrelated phrase, then repeat the target phrase. Start a test, switch tabs, return, and confirm that you can retry.
 6. Repeat with five iPads on school Wi-Fi. Have five students tap and speak at about the same time. Note any incorrect transcripts, long delays, or network failures. Speak close to the iPad in a normal voice. The browser may recognize nearby speakers.
-7. Choose **Mission 1** or **Mission 2**. Try the five spoken commands from the map, take a wrong turn, use **Turn around** to recover, and finish at the restaurant marked on that map. Verify the results screen, then choose **Replay Mission** to test a fresh start. Share any places where the sprite appears off the road or sidewalk.
+7. Choose a mission from the home page. Try the five spoken commands from the map, take a wrong turn, use **Turn around** to recover, and finish at the restaurant marked on that map. Verify the results screen, then choose **Replay Mission** to test a fresh start. Share any places where the sprite appears off the road or sidewalk.
 
 If Safari denies microphone access, use the Safari page menu to check **Website Settings → Microphone**. If access is managed or unavailable, ask the school’s device administrator to check Safari permissions and speech recognition on the iPad. For network errors, confirm the test page is reachable over school Wi-Fi and try again. A browser that reports unsupported speech recognition cannot run the voice-only workflow.
 

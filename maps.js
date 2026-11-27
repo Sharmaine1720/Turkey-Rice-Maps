@@ -104,3 +104,55 @@ missions[2] = {
     ['minzuNorth', 'restaurant', minzu],
   ],
 };
+
+// The school artwork obscures the gate. The playable start is the first
+// unobstructed section of Xingmei 6th Road next to the START sign.
+const xingmei = 'Xingmei Road';
+const heping = 'Heping Road';
+const shizihui = 'Shizihui Street';
+const xingye = 'Xingye East Road';
+const wufeng = 'Wufeng South Road';
+missions[3] = {
+  title: 'The Lost Pikmin',
+  restaurant: 'Heping Turkey Rice',
+  chinese: '和平嘉義火雞肉飯',
+  mapSize: { width: 1536, height: 1024 },
+  initialHeading: 0,
+  spriteWidth: 175,
+  nodes: {
+    gate: [556, 834],
+    lowerWestBank: [1078, 834], lowerCenter: [1105, 834], lowerEastBank: [1133, 834],
+    lowerEast: [1504, 834], hepingSouth: [1105, 962],
+    westSouth: [491, 709], hepingWufeng: [1105, 752],
+    westMiddle: [491, 616], hepingMiddle: [1105, 616],
+    westUpper: [491, 474], hepingUpper: [1105, 481], upperEast: [1504, 490],
+    compassBank: [464, 320], westNorth: [491, 320], westEastBank: [521, 320],
+    hepingWestBank: [1077, 320], hepingNorth: [1105, 320],
+    westTop: [491, 191], hepingTop: [1105, 191], restaurant: [1134, 320],
+  },
+  connections: [
+    ['gate', 'lowerWestBank', mainRoad],
+    ['lowerWestBank', 'lowerCenter', mainRoad, true],
+    ['lowerCenter', 'lowerEastBank', mainRoad, true],
+    ['lowerEastBank', 'lowerEast', mainRoad],
+    ['lowerCenter', 'hepingSouth', heping],
+    ['lowerCenter', 'hepingWufeng', heping],
+    ['westSouth', 'hepingWufeng', wufeng, false, [[518, 744], [552, 752]]],
+    ['westSouth', 'westMiddle', xingmei],
+    ['westMiddle', 'westUpper', xingmei],
+    ['westUpper', 'westNorth', xingmei],
+    ['westNorth', 'westTop', xingmei],
+    ['compassBank', 'westNorth', xingan, true],
+    ['westNorth', 'westEastBank', xingan, true],
+    ['westEastBank', 'hepingWestBank', xingan],
+    ['hepingWestBank', 'hepingNorth', xingan, true],
+    ['hepingNorth', 'restaurant', xingan, true],
+    ['hepingNorth', 'hepingTop', heping],
+    ['hepingNorth', 'hepingUpper', heping],
+    ['hepingUpper', 'hepingMiddle', heping],
+    ['hepingMiddle', 'hepingWufeng', heping],
+    ['westUpper', 'hepingUpper', shizihui],
+    ['hepingUpper', 'upperEast', shizihui],
+    ['westMiddle', 'hepingMiddle', xingye],
+  ],
+};

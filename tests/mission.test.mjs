@@ -63,10 +63,8 @@ test('diagonal branch, second crossing, and illustrated road ends are explorable
   assert.equal(traverse(['straight', 'right', 'straight', 'straight', 'around', 'cross', 'right']).node, 'eastEnd');
 });
 
-test('Mission 2 reaches Datong through a marked crossing and scores 100 on the shortest route', () => {
-  const mission = missions[2];
+function verifyShortestRoute(mission, instructions) {
   const game = createNavigation(mission);
-  const instructions = ['straight', 'cross', 'left', 'straight', 'straight', 'right', 'straight', 'straight'];
   let node = game.start;
   let facing = mission.initialHeading;
   let previous = null;
@@ -83,10 +81,17 @@ test('Mission 2 reaches Datong through a marked crossing and scores 100 on the s
   assert.equal(node, game.destination);
   assert.ok(Math.abs(length - game.shortestDistance) < 1e-8);
   assert.equal(game.scoreMission(instructions.length, length, true), 100);
+}
+
+test('Mission 2 reaches Datong through a marked crossing and scores 100 on the shortest route', () => {
+  verifyShortestRoute(missions[2], ['straight', 'cross', 'left', 'straight', 'straight', 'right', 'straight', 'straight']);
 });
 
-test('every Mission 2 road segment can be reached by voice in both directions before finishing', () => {
-  const mission = missions[2];
+test('Mission 3 reaches Heping through a marked crossing and scores 100 on the shortest route', () => {
+  verifyShortestRoute(missions[3], ['straight', 'cross', 'left', 'straight', 'straight', 'straight', 'right']);
+});
+
+function verifyRoadAccess(mission) {
   const game = createNavigation(mission);
   const queue = [{ node: game.start, facing: mission.initialHeading, previous: null }];
   const visited = new Set();
@@ -107,4 +112,10 @@ test('every Mission 2 road segment can be reached by voice in both directions be
     assert.ok(reached.has(a + '|' + b), a + ' → ' + b);
     if (b !== game.destination) assert.ok(reached.has(b + '|' + a), b + ' → ' + a);
   }
-});
+}
+
+for (const level of [2, 3]) {
+  test('all Mission ' + level + ' road segments can be reached by voice before finishing', () => {
+    verifyRoadAccess(missions[level]);
+  });
+}
