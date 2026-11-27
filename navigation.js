@@ -35,17 +35,9 @@ export function createNavigation({ mapSize, nodes, connections, initialHeading }
     }
   }
 
-  const turns = { straight: 0, left: -Math.PI / 2, right: Math.PI / 2, around: Math.PI };
+  const turns = { straight: 0, left: -Math.PI / 2, right: Math.PI / 2 };
   function chooseEdge(node, facing, command, previous = null) {
     const options = outgoing[node];
-    if (command === 'cross') {
-      const crossings = options.filter((edge) => edge.crossing);
-      if (crossings.length === 1) return crossings[0];
-      return crossings.find((edge) => Math.abs(delta(facing, edge.heading)) <= Math.PI / 4);
-    }
-    if (command === 'around' && previous) {
-      return options.find((edge) => edge.to === previous);
-    }
     const turn = turns[command];
     if (turn === undefined) return undefined;
     const candidates = options.map((edge) => [edge, Math.abs(delta(facing + turn, edge.heading))])
@@ -68,7 +60,7 @@ export function createNavigation({ mapSize, nodes, connections, initialHeading }
       if (visited.has(key)) continue;
       if (node === destination) return cost;
       visited.add(key);
-      for (const command of [...Object.keys(turns), 'cross']) {
+      for (const command of Object.keys(turns)) {
         const edge = chooseEdge(node, facing, command, previous);
         if (edge) pending.push({ node: edge.to, facing: edge.arrival, previous: node, cost: cost + weight(edge) });
       }

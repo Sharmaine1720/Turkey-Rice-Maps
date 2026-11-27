@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164d3e">
+  <title>Microphone Test | Pikmin’s Turkey Rice Adventure!</title>
+  <link rel="icon" href="./assets/characters/pikmin4.webp" type="image/webp">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./microphone.js?v=classroom-1"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="title">
+        <h1>Pikmin’s Turkey Rice Adventure!</h1>
+        <p>Speak it! Guide it! Find the Turkey Rice!</p>
+      </div>
+      <img src="./assets/characters/pikmin4.webp" width="96" height="120" alt="Pikmin in a bowl of turkey rice">
+    </header>
+    <section aria-labelledby="test-title" class="card">
+      <h2 id="test-title">Microphone Test</h2>
+      <p>Hold your iPad close and speak clearly.</p>
+      <p class="phrase">“Go straight!”</p>
+      <button type="button" id="speak" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></svg>
+        <span>Tap to Speak</span>
+      </button>
+      <div class="feedback" aria-live="polite" aria-atomic="true">
+        <p id="status">Getting the microphone test ready…</p>
+        <p id="heard" hidden></p>
+      </div>
+      <noscript>Turn on JavaScript to use the microphone test.</noscript>
+    </section>
+    <p class="test-home"><a href="./">Return to Home</a></p>
+    <footer>This game does not store audio. Your browser’s speech recognition service may process speech remotely.</footer>
+  </main>
+</body>
+</html>

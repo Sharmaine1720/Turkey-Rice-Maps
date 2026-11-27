@@ -83,8 +83,6 @@ export function parseMovement(words) {
     ['straight', /^go straight(?: ahead)?(?: (?:on|along|down|up) .+)?$/u],
     ['left', /^turn left(?: (?:at|on|onto|into) .+)?$/u],
     ['right', /^turn right(?: (?:at|on|onto|into) .+)?$/u],
-    ['cross', /^cross (?:the )?(?:road|street|.+ (?:road|street|rd|st))$/u],
-    ['around', /^(?:turn around|make (?:a )?u ?turn)$/u],
   ];
   const commands = normalized.match(/\b(?:go straight|turn (?:left|right|around)|cross|(?:make (?:a )?)?u ?turn)\b/gu);
   if (commands?.length !== 1 || /\b(?:and|then|or|dont|not)\b/u.test(normalized)) return null;

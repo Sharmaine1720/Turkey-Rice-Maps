@@ -1,4 +1,7 @@
-import { createSpeechSession, isGoStraight } from './speech.js';
+import { createSpeechSession, isGoStraight } from './speech.js?v=classroom-1';
+import { missionPage, setMicrophoneReady } from './readiness.js';
+
+const mission = new URLSearchParams(location.search).get('mission');
 
 const button = document.querySelector('#speak');
 const label = button.querySelector('span');
@@ -36,8 +39,15 @@ const speech = createSpeechSession({
   onResult(words) {
     heard.hidden = false;
     heard.textContent = 'Heard: “' + words + '”';
-    if (isGoStraight(words)) show('ready', 'Microphone Ready! Let’s Play!');
-    else show('retry', 'Please try again! Say “Go straight!”');
+    if (!isGoStraight(words)) {
+      show('retry', 'Please try again! Say “Go straight!”');
+      return;
+    }
+    setMicrophoneReady();
+    show('ready', 'Microphone Ready! Let’s Play!');
+    button.disabled = true;
+    const next = setTimeout(() => location.replace(missionPage(mission)), 700);
+    window.addEventListener('pagehide', () => clearTimeout(next), { once: true });
   },
   onError(error) {
     show('retry', 'Please try again! ' + (errors[error] || 'Tap Try Again to restart the microphone.'));

@@ -3,39 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#164d3e">
-  <title>Microphone Test | Pikmin’s Turkey Rice Adventure!</title>
-  <link rel="icon" href="./assets/characters/pikmin4.webp" type="image/webp">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./microphone.js"></script>
+  <meta name="theme-color" content="#143948">
+  <title>Pikmin’s Turkey Rice Adventure!</title>
+  <link rel="stylesheet" href="./home.css">
+  <script type="module" src="./home.js"></script>
 </head>
 <body>
-  <main>
-    <header>
-      <div class="title">
-        <h1>Pikmin’s Turkey Rice Adventure!</h1>
-        <p>Speak it! Guide it! Find the Turkey Rice!</p>
-      </div>
-      <img src="./assets/characters/pikmin4.webp" width="96" height="120" alt="Pikmin in a bowl of turkey rice">
-    </header>
-    <a class="mission-link" href="./mission.html">Mission 1 <span>The First Bite</span></a>
-    <a class="mission-link" href="./mission-2.html">Mission 2 <span>The Street Explorer</span></a>
-    <a class="mission-link" href="./mission-3.html">Mission 3 <span>The Lost Pikmin</span></a>
-    <section aria-labelledby="test-title" class="card">
-      <h2 id="test-title">Microphone Test</h2>
-      <p>Hold your iPad close and speak clearly.</p>
-      <p class="phrase">“Go straight!”</p>
-      <button type="button" id="speak" disabled>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></svg>
-        <span>Tap to Speak</span>
-      </button>
-      <div class="feedback" aria-live="polite" aria-atomic="true">
-        <p id="status">Getting the microphone test ready…</p>
-        <p id="heard" hidden></p>
-      </div>
-      <noscript>Turn on JavaScript to use the microphone test.</noscript>
-    </section>
-    <footer>This game does not store audio. Your browser’s speech recognition service may process speech remotely.</footer>
+  <main class="home" aria-label="Pikmin’s Turkey Rice Adventure">
+    <div class="poster">
+      <img id="poster-art" src="./homepage.jpg" width="1200" height="800" fetchpriority="high"
+        alt="Find the Turkey Rice Restaurant! Listen to the task, give voice commands, and find the restaurant.">
+      <a class="spot first" href="./microphone.html?mission=1" data-mission="1" aria-label="Mission 1: Xing An Turkey Rice"></a>
+      <a class="spot second" href="./microphone.html?mission=2" data-mission="2" aria-label="Mission 2: Datong Turkey Rice"></a>
+      <a class="spot third" href="./microphone.html?mission=3" data-mission="3" aria-label="Mission 3: Heping Chiayi Turkey Rice"></a>
+      <button class="spot fourth" type="button" aria-label="Mission 4: Chiayi Ren Turkey Rice, coming soon"></button>
+      <a class="spot start" href="./microphone.html?mission=1" data-mission="1" aria-label="Start Adventure"></a>
+    </div>
+    <div class="notice" id="notice" hidden>
+      <span id="message" role="status"></span>
+      <button id="retry-home" type="button" hidden>Retry</button>
+    </div>
   </main>
 </body>
 </html>

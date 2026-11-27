@@ -117,3 +117,5 @@ nav, .result > div { display: flex; gap: .35rem; justify-content: center; }
   object-fit: cover;
   border-radius: .35rem;
 }
+nav { flex-wrap: wrap; justify-content: flex-end; }
+nav .control:disabled { opacity: .55; cursor: default; }

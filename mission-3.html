@@ -6,19 +6,20 @@
   <meta name="theme-color" content="#164d3e">
   <title>The Lost Pikmin | Pikmin’s Turkey Rice Adventure!</title>
   <link rel="icon" id="mission-icon" href="./assets/characters/pikmin3.webp" type="image/webp">
-  <link rel="stylesheet" href="./mission.css?v=mission-assets-2">
-  <script type="module" src="./mission.js?v=mission-assets-3"></script>
+  <link rel="stylesheet" href="./mission.css?v=classroom-1">
+  <script type="module" src="./mission.js?v=classroom-1"></script>
 </head>
 <body>
   <main class="game" data-mission="3">
     <header class="bar">
       <div>
         <h1 id="mission-title">The Lost Pikmin</h1>
-        <p><span id="restaurant">Heping Turkey Rice</span> <span id="restaurant-zh" lang="zh-Hant">和平嘉義火雞肉飯</span></p>
+        <p><span id="restaurant">Heping Chiayi Turkey Rice</span> <span id="restaurant-zh" lang="zh-Hant">和平嘉義火雞肉飯</span></p>
       </div>
       <nav aria-label="Mission">
         <a class="control" href="./">Home</a>
         <button class="control" type="button" id="restart">Restart</button>
+        <button class="control" type="button" id="undo" disabled>Undo Last Move</button>
       </nav>
     </header>
     <p class="rotate">Turn your iPad sideways for a bigger map.</p>
@@ -46,7 +47,7 @@
     <section class="result" id="result" hidden aria-labelledby="result-title" tabindex="-1">
       <img class="mission-character" src="./assets/characters/pikmin3.webp" alt="Pikmin" width="175" height="320">
       <h2 id="result-title">Mission Complete!</h2>
-      <p id="result-restaurant">You found Heping Turkey Rice!</p>
+      <p id="result-restaurant">You found Heping Chiayi Turkey Rice!</p>
       <output id="score"></output>
       <p id="commands"></p>
       <p>Show your score to your teacher!</p>

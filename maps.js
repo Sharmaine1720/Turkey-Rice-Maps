@@ -114,7 +114,7 @@ const xingye = 'Xingye East Road';
 const wufeng = 'Wufeng South Road';
 missions[3] = {
   title: 'The Lost Pikmin',
-  restaurant: 'Heping Turkey Rice',
+  restaurant: 'Heping Chiayi Turkey Rice',
   chinese: '和平嘉義火雞肉飯',
   mapSize: { width: 1536, height: 1024 },
   initialHeading: 0,

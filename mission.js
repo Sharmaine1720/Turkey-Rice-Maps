@@ -1,6 +1,6 @@
-import { createSpeechSession, parseMovement } from './speech.js?v=mission-assets-2';
-import { createNavigation, sampleEdge } from './navigation.js?v=mission-assets-2';
-import { missions } from './maps.js?v=mission-assets-3';
+import { createSpeechSession, parseMovement } from './speech.js?v=classroom-1';
+import { createNavigation, sampleEdge } from './navigation.js?v=classroom-1';
+import { missions } from './maps.js?v=classroom-1';
 
 const query = new URLSearchParams(location.search);
 const pageMission = Number(document.querySelector('.game').dataset.mission) || 1;
@@ -33,6 +33,8 @@ const stage = byId('stage');
 const map = byId('map');
 const sprite = byId('sprite');
 const mic = byId('mic');
+const undo = byId('undo');
+const history = [];
 const status = byId('status');
 const heard = byId('heard');
 const result = byId('result');
@@ -104,7 +106,9 @@ function show(state, message) {
   mic.dataset.state = state;
   mic.textContent = labels[state];
   const available = isSecureContext && speech.supported;
-  mic.disabled = !available || !mapReady || !['ready', 'retry'].includes(state);
+  const idle = ['ready', 'retry'].includes(state);
+  mic.disabled = !available || !mapReady || !idle;
+  undo.disabled = !idle || !history.length;
   status.textContent = !available
     ? (isSecureContext ? 'Speech recognition is unavailable in this browser.' : 'Open the HTTPS page to use voice controls.')
     : message;
@@ -124,7 +128,7 @@ function showResult() {
 function walk(edge) {
   show('moving', 'Great! Let’s go!');
   sprite.dataset.walking = String(!reducedMotion.matches);
-  const duration = reducedMotion.matches ? 100 : Math.min(2600, Math.max(650, edge.length * 4));
+  const duration = reducedMotion.matches ? 100 : Math.min(2000, Math.max(650, edge.length * 3.5));
   const started = performance.now();
 
   function tick(now) {
@@ -137,13 +141,20 @@ function walk(edge) {
     }
     frame = 0;
     sprite.dataset.walking = 'false';
+    history.push({ node, facing, previous });
     previous = node;
     node = edge.to;
     facing = edge.arrival;
     commands += 1;
     traveled += edge.length;
-    if (node === destination) showResult();
-    else show('ready', 'Which way now?');
+    if (node === destination) {
+      speech.cancel();
+      showResult();
+    } else if (!['straight', 'left', 'right'].some((command) => chooseEdge(node, facing, command, previous))) {
+      show('ready', 'This road ends here. Try Undo Last Move.');
+    } else {
+      show('ready', 'Which way now?');
+    }
   }
 
   frame = requestAnimationFrame(tick);
@@ -158,6 +169,7 @@ function reset() {
   previous = null;
   facing = initialHeading;
   commands = traveled = 0;
+  history.length = 0;
   result.hidden = true;
   stage.hidden = false;
   document.querySelector('.voice').hidden = false;
@@ -197,10 +209,18 @@ function loadMap() {
 
   image.onload = () => finish(true);
   image.onerror = () => finish(false);
-  const source = './map' + missionNumber + '.jpg';
-  image.src = attempt === 1 ? source : source + '?retry=' + attempt;
+  const source = './map' + missionNumber + '.jpg?v=20261127';
+  image.src = attempt === 1 ? source : source + '&retry=' + attempt;
 }
 
+undo.addEventListener('click', () => {
+  if (undo.disabled) return;
+  const saved = history.pop();
+  ({ node, facing, previous } = saved);
+  place(nodes[node], facing);
+  heard.hidden = true;
+  show('ready', 'Back at the previous spot. Which way now?');
+});
 retry.addEventListener('click', loadMap);
 byId('restart').addEventListener('click', reset);
 byId('replay').addEventListener('click', () => {
