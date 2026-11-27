@@ -1,4 +1,4 @@
-import { createSpeechSession, isGoStraight } from './speech.js?v=classroom-1';
+import { createSpeechSession, isGoStraight, speechErrorMessage } from './speech.js?v=speech-retry-1';
 import { missionPage, setMicrophoneReady } from './readiness.js?v=mission-4';
 
 const mission = new URLSearchParams(location.search).get('mission');
@@ -23,15 +23,6 @@ function show(state, message = '') {
   status.textContent = message || states[state];
 }
 
-const errors = {
-  'not-allowed': 'In Safari, open the page menu, choose Website Settings, and allow Microphone access. Then try again.',
-  'service-not-allowed': 'Speech recognition is blocked. Ask your teacher to check Safari and school device settings.',
-  'audio-capture': 'The microphone could not start. Check that another app is not using it and try again.',
-  network: 'The speech service could not connect. Check your Wi-Fi and try again.',
-  timeout: 'The microphone timed out. Tap Try Again and speak after you see Listening.',
-  'no-speech': 'No words were recognized. Speak close to your iPad.',
-  'language-not-supported': 'English speech recognition is unavailable. Ask your teacher to check your device’s speech settings.',
-};
 
 const speech = createSpeechSession({
   onState: (state) => show(state),
@@ -49,7 +40,7 @@ const speech = createSpeechSession({
     window.addEventListener('pagehide', () => clearTimeout(next), { once: true });
   },
   onError(error) {
-    show('retry', 'Please try again! ' + (errors[error] || 'Tap Try Again to restart the microphone.'));
+    show('retry', 'Please try again! ' + speechErrorMessage(error));
   },
 });
 

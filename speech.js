@@ -11,10 +11,13 @@ export function createSpeechSession({
     if (active !== session) return;
     active = null;
     clearTimeout(session.timer);
+    clearTimeout(session.endTimer);
     const recognition = session.recognition;
-    recognition.onstart = recognition.onspeechend = recognition.onresult =
-      recognition.onerror = recognition.onend = null;
-    try { recognition.abort(); } catch { /* Already stopped. */ }
+    recognition.onstart = recognition.onsoundstart = recognition.onspeechend =
+      recognition.onresult = recognition.onnomatch = recognition.onerror = recognition.onend = null;
+    if (!session.ended) {
+      try { recognition.abort(); } catch { /* Already stopped. */ }
+    }
     callback?.(value);
   }
 
@@ -38,7 +41,9 @@ export function createSpeechSession({
       recognition.onstart = () => {
         if (active === session) onState('listening');
       };
+      recognition.onsoundstart = () => { session.heardSound = true; };
       recognition.onspeechend = () => {
+        session.heardSound = true;
         if (active === session) onState('recognizing');
       };
       recognition.onresult = (event) => {
@@ -49,8 +54,18 @@ export function createSpeechSession({
         else finish(session, onError, 'no-speech');
       };
       recognition.onerror = (event) => finish(session, onError, event.error);
-      recognition.onend = () => finish(session, onError, 'no-speech');
-      session.timer = setTimeout(() => finish(session, onError, 'timeout'), timeoutMs);
+      recognition.onnomatch = () => finish(session, onError, 'no-match');
+      recognition.onend = () => {
+        if (active !== session || session.ended) return;
+        session.ended = true;
+        // Give the browser a short window to deliver a queued final result.
+        session.endTimer = setTimeout(() => {
+          finish(session, onError, session.heardSound ? 'no-match' : 'no-speech');
+        }, 300);
+      };
+      session.timer = setTimeout(() => {
+        finish(session, onError, session.heardSound ? 'no-match' : 'timeout');
+      }, timeoutMs);
       onState('starting');
       try {
         recognition.start();
@@ -64,6 +79,21 @@ export function createSpeechSession({
       if (active) finish(active);
     },
   };
+}
+
+const speechErrors = {
+  'not-allowed': 'In Safari, open the page menu, choose Website Settings, and allow Microphone access.',
+  'service-not-allowed': 'Safari blocked speech recognition. Ask your teacher to check the iPad settings.',
+  'audio-capture': 'Safari could not access the microphone. Check microphone access or try without a headset.',
+  network: 'Safari could not reach the speech recognition service. Check your Wi-Fi.',
+  timeout: 'Safari did not return any words. Tap the microphone and speak when you see Listening.',
+  'no-speech': 'Safari did not detect speech. Speak close to your iPad after the microphone turns green.',
+  'no-match': 'Safari detected sound but could not recognize the words. Try again close to your iPad.',
+  'language-not-supported': 'English speech recognition is unavailable. Ask your teacher to check the iPad settings.',
+};
+
+export function speechErrorMessage(error) {
+  return speechErrors[error] || 'Tap the microphone to start a new listening session.';
 }
 
 export function isGoStraight(words) {

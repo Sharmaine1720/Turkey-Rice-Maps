@@ -1,4 +1,4 @@
-import { createSpeechSession, parseMovement } from './speech.js?v=classroom-1';
+import { createSpeechSession, parseMovement, speechErrorMessage } from './speech.js?v=speech-retry-1';
 import { createNavigation, sampleEdge } from './navigation.js?v=classroom-1';
 import { missions } from './maps.js?v=mission-4';
 
@@ -49,13 +49,6 @@ const labels = {
   moving: 'Pikmin is walking!',
   retry: 'Try Again',
 };
-const errors = {
-  'not-allowed': 'Allow microphone access in Safari’s Website Settings, then try again.',
-  'service-not-allowed': 'Ask your teacher to check Safari and school device settings.',
-  network: 'Check your Wi-Fi and try again.',
-  timeout: 'Tap again and speak when you see Listening.',
-  'no-speech': 'Speak close to your iPad.',
-};
 let node = start;
 let facing = initialHeading;
 let previous = null;
@@ -98,7 +91,7 @@ const speech = createSpeechSession({
     walk(edge);
   },
   onError(error) {
-    show('retry', 'Please try again! ' + (errors[error] || 'Tap to start a new microphone session.'));
+    show('retry', 'Please try again! ' + speechErrorMessage(error));
   },
 });
 

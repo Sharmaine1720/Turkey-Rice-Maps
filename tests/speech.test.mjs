@@ -62,7 +62,8 @@ test('requests a single English session and delivers one final result', () => {
   assert.deepEqual(transcripts, ['Go straight!']);
 });
 
-test('errors and silence permit immediate retry', () => {
+test('errors and silence permit retry', (context) => {
+  context.mock.timers.enable({ apis: ['setTimeout'] });
   const { speech, instances, errors } = setup();
   for (const error of ['not-allowed', 'network', 'audio-capture']) {
     assert.equal(speech.start(), true);
@@ -71,6 +72,7 @@ test('errors and silence permit immediate retry', () => {
   }
   assert.equal(speech.start(), true);
   instances.at(-1).onend();
+  context.mock.timers.tick(300);
   assert.deepEqual(errors, ['not-allowed', 'network', 'audio-capture', 'no-speech']);
 });
 
@@ -115,4 +117,33 @@ test('cancel discards delayed events even after a new session starts', () => {
   instances[1].say('Go straight');
   assert.deepEqual(transcripts, ['Go straight']);
   assert.deepEqual(errors, []);
+});
+
+test('a final transcript queued just after the end event is accepted', (context) => {
+  context.mock.timers.enable({ apis: ['setTimeout'] });
+  const { speech, instances, transcripts, errors } = setup();
+  speech.start();
+  const [recognition] = instances;
+  recognition.onend();
+  context.mock.timers.tick(100);
+  recognition.say('Go straight');
+  context.mock.timers.tick(300);
+  assert.deepEqual(transcripts, ['Go straight']);
+  assert.deepEqual(errors, []);
+  assert.equal(recognition.aborted, undefined);
+});
+
+test('unrecognized sound and silent sessions report different failures', (context) => {
+  context.mock.timers.enable({ apis: ['setTimeout'] });
+  const { speech, instances, errors } = setup();
+  speech.start();
+  instances.at(-1).onsoundstart();
+  instances.at(-1).onend();
+  context.mock.timers.tick(300);
+  speech.start();
+  instances.at(-1).onnomatch();
+  speech.start();
+  instances.at(-1).onend();
+  context.mock.timers.tick(300);
+  assert.deepEqual(errors, ['no-match', 'no-match', 'no-speech']);
 });
