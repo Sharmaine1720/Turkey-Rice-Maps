@@ -93,6 +93,10 @@ test('Mission 3 reaches Heping through a marked crossing and scores 100 on the s
   verifyShortestRoute(missions[3], ['straight', 'straight', 'left', 'straight', 'straight', 'straight', 'right']);
 });
 
+test('Mission 4 reaches Chiayi Ren through a marked crossing and scores 100 on the shortest route', () => {
+  verifyShortestRoute(missions[4], ['straight', 'left', 'straight', 'straight', 'straight', 'straight', 'right', 'straight']);
+});
+
 function verifyRoadAccess(mission) {
   const game = createNavigation(mission);
   const queue = [{ node: game.start, facing: mission.initialHeading, previous: null }];
@@ -115,7 +119,7 @@ function verifyRoadAccess(mission) {
   }
 }
 
-for (const level of [1, 2, 3]) {
+for (const level of [1, 2, 3, 4]) {
   test('all Mission ' + level + ' road segments can be reached by voice before finishing', () => {
     verifyRoadAccess(missions[level]);
   });

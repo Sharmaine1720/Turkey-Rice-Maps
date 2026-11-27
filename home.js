@@ -1,4 +1,4 @@
-import { microphoneReady, missionPage } from './readiness.js';
+import { microphoneReady, missionPage } from './readiness.js?v=mission-4';
 
 const art = document.querySelector('#poster-art');
 const notice = document.querySelector('#notice');
@@ -9,14 +9,11 @@ let opening = false;
 let ready = false;
 let attempt = 0;
 let timer;
-let dismiss;
 
-function notify(text, canRetry = false) {
-  clearTimeout(dismiss);
+function notify(text) {
   notice.hidden = false;
   message.textContent = text;
-  retry.hidden = !canRetry;
-  if (!canRetry) dismiss = setTimeout(() => { notice.hidden = true; }, 4000);
+  retry.hidden = false;
 }
 
 function checkArt() {
@@ -27,13 +24,13 @@ function checkArt() {
     notice.hidden = true;
     return;
   }
-  notify('The home picture could not load. Check Wi-Fi and try again.', true);
+  notify('The home picture could not load. Check Wi-Fi and try again.');
 }
 
 function waitForArt() {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    if (!ready) notify('The home picture is taking too long. Try again.', true);
+    if (!ready) notify('The home picture is taking too long. Try again.');
   }, 7000);
   checkArt();
 }
@@ -46,10 +43,6 @@ retry.addEventListener('click', () => {
   waitForArt();
 });
 waitForArt();
-
-document.querySelector('.fourth').addEventListener('click', () => {
-  notify('Chiayi Ren Turkey Rice is coming soon!');
-});
 
 for (const link of links) {
   link.addEventListener('click', (event) => {

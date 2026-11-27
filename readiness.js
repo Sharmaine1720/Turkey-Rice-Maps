@@ -1,5 +1,5 @@
 const key = 'turkey-rice:microphone-ready';
-const pages = { 1: './mission.html', 2: './mission-2.html', 3: './mission-3.html' };
+const pages = { 1: './mission.html', 2: './mission-2.html', 3: './mission-3.html', 4: './mission-4.html' };
 
 export function missionPage(mission) {
   return pages[Number(mission)] || pages[1];

@@ -1,5 +1,5 @@
 import { createSpeechSession, isGoStraight } from './speech.js?v=classroom-1';
-import { missionPage, setMicrophoneReady } from './readiness.js';
+import { missionPage, setMicrophoneReady } from './readiness.js?v=mission-4';
 
 const mission = new URLSearchParams(location.search).get('mission');
 

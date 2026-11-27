@@ -7,7 +7,7 @@ Grade 5 English speaking practice for Sing An Elementary School in Chiayi. The h
 | 1 · The First Bite | Xing An Turkey Rice (興安火雞肉飯) | Illustrated school gate |
 | 2 · The Street Explorer | Datong Turkey Rice (大同火雞肉飯) | Xingmei 6th Road immediately east of START |
 | 3 · The Lost Pikmin | Heping Chiayi Turkey Rice (和平嘉義火雞肉飯) | Xingmei 6th Road immediately east of START |
-| 4 | Chiayi Ren Turkey Rice (嘉義人火雞肉飯) | Coming Soon |
+| 4 · The Turkey Rice Master | Chiayi Ren Turkey Rice (嘉義人火雞肉飯) | Xingmei 6th Road directly north of the school gate |
 
 In a mission, tap the microphone and say **Go straight**, **Turn right**, or **Turn left**. Left and right follow Pikmin’s current facing indicator. A crossing directly ahead accepts **Go straight**. Use **Undo Last Move** to back out of a wrong turn or a dead end. Undo restores the previous position and orientation and keeps the distance already traveled for scoring. Reaching the restaurant ends the mission automatically. The result includes score and successful command count. Star rewards, rice collection, and persistent progress have yet to be implemented. Microphone readiness lasts for the browser-tab session.
 
@@ -21,7 +21,7 @@ In a mission, tap the microphone and say **Go straight**, **Turn right**, or **T
 ## Asset and network notes
 
 - The source upload `homepage.png` is preserved. `homepage.jpg` displays the same full 3:2 artwork at 1200 × 800 and is 288,940 bytes. The home page does not preload mission images.
-- Missions 1–3 load the revised original JPGs, at 175,587, 172,177, and 194,218 bytes respectively, and their individual character sprites. Revised thumbnails are available for future use. Map 4’s current repository JPG is preserved.
+- Missions 1–3 load the revised original JPGs, at 175,587, 172,177, and 194,218 bytes respectively, and their individual character sprites. Revised thumbnails are available for future use. Mission 4 loads the original Map 4 JPG (158,455 bytes) and Pikmin 4.
 - The map overlays were checked against the revised artwork. Roads, starts, crossings and restaurant approach geometry remain aligned with the existing navigation coordinates. Coordinates measured from the original image dimensions are converted to percentages when shown.
 - The browser’s speech service may process speech remotely. The game stores no audio. A static site load check cannot measure school Wi-Fi or simultaneous browser speech-recognition quality.
 

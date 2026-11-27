@@ -1,6 +1,6 @@
 import { createSpeechSession, parseMovement } from './speech.js?v=classroom-1';
 import { createNavigation, sampleEdge } from './navigation.js?v=classroom-1';
-import { missions } from './maps.js?v=classroom-1';
+import { missions } from './maps.js?v=mission-4';
 
 const query = new URLSearchParams(location.search);
 const pageMission = Number(document.querySelector('.game').dataset.mission) || 1;
