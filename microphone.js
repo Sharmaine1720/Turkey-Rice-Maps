@@ -4,7 +4,6 @@ import { missionPage, setMicrophoneReady } from './readiness.js';
 const mission = new URLSearchParams(location.search).get('mission');
 
 const button = document.querySelector('#speak');
-const label = button.querySelector('span');
 const status = document.querySelector('#status');
 const heard = document.querySelector('#heard');
 
@@ -20,8 +19,8 @@ const states = {
 function show(state, message = '') {
   button.dataset.state = state;
   button.disabled = !['ready', 'retry'].includes(state);
-  label.textContent = states[state];
-  status.textContent = message;
+  button.setAttribute('aria-label', states[state]);
+  status.textContent = message || states[state];
 }
 
 const errors = {

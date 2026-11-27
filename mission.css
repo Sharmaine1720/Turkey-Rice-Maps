@@ -49,7 +49,8 @@ nav, .result > div { display: flex; gap: .35rem; justify-content: center; }
   user-select: none;
   cursor: pointer;
 }
-#mic { min-width: min(9rem, 45%); background: #1559a8; color: white; }
+#mic { flex: 0 0 52px; min-height: 52px; padding: 8px; background: #1559a8; color: white; }
+#mic svg { width: 30px; height: 30px; }
 #mic[data-state="listening"] { background: #197141; }
 #mic:disabled { opacity: .8; cursor: default; }
 .stage {

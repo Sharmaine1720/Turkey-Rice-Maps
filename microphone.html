@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#164d3e">
   <title>Microphone Test | Pikmin’s Turkey Rice Adventure!</title>
   <link rel="icon" href="./assets/characters/pikmin4.webp" type="image/webp">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./microphone.js?v=classroom-1"></script>
+  <link rel="stylesheet" href="./styles.css?v=mic-icon-1">
+  <script type="module" src="./microphone.js?v=mic-icon-1"></script>
 </head>
 <body>
   <main>
@@ -22,9 +22,8 @@
       <h2 id="test-title">Microphone Test</h2>
       <p>Hold your iPad close and speak clearly.</p>
       <p class="phrase">“Go straight!”</p>
-      <button type="button" id="speak" disabled>
+      <button type="button" id="speak" aria-label="Tap to Speak" disabled>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></svg>
-        <span>Tap to Speak</span>
       </button>
       <div class="feedback" aria-live="polite" aria-atomic="true">
         <p id="status">Getting the microphone test ready…</p>

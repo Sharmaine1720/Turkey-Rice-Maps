@@ -80,7 +80,7 @@ function resizeMap() {
 
 const speech = createSpeechSession({
   onState(state) {
-    show(state, state === 'recognizing' ? 'Understanding your direction...' : '');
+    show(state, state === 'recognizing' ? 'Understanding your direction...' : labels[state]);
   },
   onResult(words) {
     heard.textContent = 'Heard: “' + words + '”';
@@ -104,7 +104,7 @@ const speech = createSpeechSession({
 
 function show(state, message) {
   mic.dataset.state = state;
-  mic.textContent = labels[state];
+  mic.setAttribute('aria-label', labels[state]);
   const available = isSecureContext && speech.supported;
   const idle = ['ready', 'retry'].includes(state);
   mic.disabled = !available || !mapReady || !idle;
@@ -126,7 +126,7 @@ function showResult() {
 }
 
 function walk(edge) {
-  show('moving', 'Great! Let’s go!');
+  show('moving', 'Pikmin is walking!');
   sprite.dataset.walking = String(!reducedMotion.matches);
   const duration = reducedMotion.matches ? 100 : Math.min(2000, Math.max(650, edge.length * 3.5));
   const started = performance.now();

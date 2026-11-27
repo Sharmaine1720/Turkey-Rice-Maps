@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#164d3e">
   <title>The Street Explorer | Pikmin’s Turkey Rice Adventure!</title>
   <link rel="icon" id="mission-icon" href="./assets/characters/pikmin2.webp" type="image/webp">
-  <link rel="stylesheet" href="./mission.css?v=classroom-1">
-  <script type="module" src="./mission.js?v=classroom-1"></script>
+  <link rel="stylesheet" href="./mission.css?v=mic-icon-1">
+  <script type="module" src="./mission.js?v=mic-icon-1"></script>
 </head>
 <body>
   <main class="game" data-mission="2">
@@ -37,7 +37,9 @@
       </div>
     </section>
     <section class="voice" aria-label="Voice controls">
-      <button type="button" id="mic" disabled>Tap to Speak</button>
+      <button type="button" id="mic" aria-label="Tap to Speak" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></svg>
+      </button>
       <div class="feedback" aria-live="polite" aria-atomic="true">
         <strong id="status">Where should I go?</strong>
         <span id="heard" hidden></span>
