@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  chooseEdge, destination, initialHeading, minimumCommands, nodes, sampleEdge, scoreMission, shortestDistance, start,
+} from '../navigation.js';
+import { parseMovement } from '../speech.js';
+
+function traverse(commands) {
+  let node = start;
+  let facing = initialHeading;
+  let previous = null;
+  let distance = 0;
+  for (const command of commands) {
+    const edge = chooseEdge(node, facing, command, previous);
+    assert.ok(edge, command + ' from ' + node);
+    assert.deepEqual(sampleEdge(edge, 0).point, nodes[node]);
+    const end = sampleEdge(edge, 1).point;
+    assert.ok(end.every((value, i) => Math.abs(value - nodes[edge.to][i]) < 1e-8));
+    previous = node;
+    node = edge.to;
+    facing = edge.arrival;
+    distance += edge.length;
+  }
+  return { node, distance };
+}
+
+test('recognizes five commands and rejects conflicting and unrelated speech', () => {
+  for (const [words, command] of [
+    ['Go straight ahead!', 'straight'], ['Go straight on Xingmei 6th Road', 'straight'],
+    ['Turn left at the intersection', 'left'], ['Turn right at Minzu Road', 'right'],
+    ['Cross Xingmei 6th Road', 'cross'], ['Cross the street', 'cross'], ['Make a U-turn', 'around'],
+  ]) {
+    assert.equal(parseMovement(words), command);
+  }
+  for (const words of ['go straight then turn left', 'cross the river', 'have lunch']) {
+    assert.equal(parseMovement(words), null);
+  }
+});
+
+test('shortest route from the main gate reaches the restaurant and scores 100', () => {
+  const commands = ['straight', 'right', 'cross', 'straight'];
+  const { node, distance } = traverse(commands);
+  assert.equal(node, destination);
+  assert.equal(commands.length, minimumCommands);
+  assert.ok(Math.abs(distance - shortestDistance) < 1e-8);
+  assert.equal(scoreMission(commands.length, distance, true), 100);
+});
+
+test('wrong turns remain valid, relative turns change, and backtracking recovers', () => {
+  const commands = ['straight', 'left', 'around', 'straight', 'cross', 'straight'];
+  const { node, distance } = traverse(commands);
+  assert.equal(node, destination);
+  assert.ok(distance > shortestDistance);
+  assert.ok(scoreMission(commands.length, distance, true) < 100);
+  assert.equal(chooseEdge(start, initialHeading, 'cross'), undefined);
+  assert.equal(scoreMission(300, 0, false), 50);
+});
+
+test('diagonal branch, second crossing, and illustrated road ends are explorable', () => {
+  assert.equal(traverse(['straight', 'right', 'straight', 'cross', 'straight']).node, 'southEast');
+  assert.equal(traverse(['straight', 'right', 'straight', 'straight', 'around', 'cross', 'right']).node, 'eastEnd');
+});

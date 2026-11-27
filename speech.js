@@ -70,3 +70,23 @@ export function isGoStraight(words) {
   const normalized = words.toLowerCase().replace(/[.!?]+$/u, '').trim().replace(/\s+/gu, ' ');
   return /^(?:please )?go straight(?: ahead)?(?: please)?$/u.test(normalized);
 }
+
+export function parseMovement(words) {
+  const normalized = words.toLowerCase()
+    .replace(/['’]/gu, '')
+    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .trim()
+    .replace(/\s+/gu, ' ')
+    .replace(/^please /u, '')
+    .replace(/ please$/u, '');
+  const patterns = [
+    ['straight', /^go straight(?: ahead)?(?: (?:on|along|down|up) .+)?$/u],
+    ['left', /^turn left(?: (?:at|on|onto|into) .+)?$/u],
+    ['right', /^turn right(?: (?:at|on|onto|into) .+)?$/u],
+    ['cross', /^cross (?:the )?(?:road|street|.+ (?:road|street|rd|st))$/u],
+    ['around', /^(?:turn around|make (?:a )?u ?turn)$/u],
+  ];
+  const commands = normalized.match(/\b(?:go straight|turn (?:left|right|around)|cross|(?:make (?:a )?)?u ?turn)\b/gu);
+  if (commands?.length !== 1 || /\b(?:and|then|or|dont|not)\b/u.test(normalized)) return null;
+  return patterns.find(([, pattern]) => pattern.test(normalized))?.[0] ?? null;
+}

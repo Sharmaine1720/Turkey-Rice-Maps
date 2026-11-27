@@ -66,3 +66,18 @@ button[data-state="recognizing"], button[data-state="starting"], button[data-sta
 footer { font-size: .85rem; text-align: center; }
 @keyframes listen { 50% { box-shadow: 0 0 0 5px #19714132; } }
 @media (prefers-reduced-motion: reduce) { button { animation: none !important; } }
+.mission-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .65rem;
+  min-height: 48px;
+  margin-top: .75rem;
+  padding: .55rem 1rem;
+  border-radius: .9rem;
+  background: #ffe39a;
+  color: #173d30;
+  font-weight: 800;
+  text-decoration: none;
+}
+.mission-link span { font-size: .9rem; }
